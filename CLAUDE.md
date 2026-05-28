@@ -5,10 +5,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Build & Run
 
 ```sh
-go build ./...                    # build the project
-go run .                          # build and run
+go build -o jfmt .                # build the jfmt binary
+go run . -w 80                    # run without building
 go test ./...                     # run all tests
 go test -run TestName ./...       # run a single test by name
+cat data.json | ./jfmt -w 80      # format a file
 ```
 
 ## Working Rules
