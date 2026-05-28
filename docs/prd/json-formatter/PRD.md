@@ -1,4 +1,4 @@
-# PRD: JSON Compact Formatter
+# PRD: jfmt
 
 Status: needs-triage
 

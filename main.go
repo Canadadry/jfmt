@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"os"
 
-	"app/formatter"
+	"github.com/Canadadry/jfmt/formatter"
 )
 
 func main() {

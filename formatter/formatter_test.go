@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"app/formatter"
+	"github.com/Canadadry/jfmt/formatter"
 )
 
 func TestFormat(t *testing.T) {
