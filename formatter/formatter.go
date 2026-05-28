@@ -144,21 +144,28 @@ func (e *emitter) renderInline(n *node, colWidths map[string]int) string {
 		sb.WriteString("{")
 		for i, k := range n.keys {
 			if i > 0 {
-				sb.WriteString(", ")
+				// Separator: comma, then spaces.
+				// String padding goes here (after comma) so the value itself stays clean.
+				sb.WriteString(",")
+				spaces := 1
+				if colWidths != nil {
+					prevK := n.keys[i-1]
+					prevRaw := e.renderInline(n.obj[prevK], nil)
+					if n.obj[prevK].kind != "number" {
+						if extra := colWidths[prevK] - len(prevRaw); extra > 0 {
+							spaces += extra
+						}
+					}
+				}
+				sb.WriteString(strings.Repeat(" ", spaces))
 			}
 			sb.WriteString(jsonQuote(k))
 			sb.WriteString(": ")
 			raw := e.renderInline(n.obj[k], nil)
-			if colWidths != nil {
-				maxW := colWidths[k]
-				if n.obj[k].kind == "number" {
-					for len(raw) < maxW {
-						raw = " " + raw
-					}
-				} else {
-					for len(raw) < maxW {
-						raw += " "
-					}
+			// Numbers are left-padded (right-aligned) inside the value.
+			if colWidths != nil && n.obj[k].kind == "number" {
+				for len(raw) < colWidths[k] {
+					raw = " " + raw
 				}
 			}
 			sb.WriteString(raw)
